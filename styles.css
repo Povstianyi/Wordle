@@ -1,0 +1,170 @@
+:root {
+      --bg: #0f0f1a;
+      --tile-bg: #1a1b2e;
+      --tile-border: #2a2b4a;
+      --text: #e2e8f0;
+      --correct: #5ac992;
+      --present: #c9a35a;
+      --absent: #3a3a4a;
+      --keyboard-bg: #1e2038;
+      --keyboard-hover: #2d2f52;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --tile-bg: #ffffff;
+      --tile-border: #cbd5e1;
+      --text: #1e293b;
+      --correct: #4ade80;
+      --present: #fbbf24;
+      --absent: #94a3b8;
+      --keyboard-bg: #e2e8f0;
+      --keyboard-hover: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 10px 0 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--tile-border);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #a78bfa, #7dd3fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .game-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      overflow: hidden;
+    }
+
+    .board-wrapper {
+      flex: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(6px, 1.8vw, 10px);
+      width: 100%;
+      max-width: 420px;
+      max-height: 55vh;
+      aspect-ratio: 5 / 6;
+      margin: 0 auto;
+    }
+
+    .tile {
+      background: var(--tile-bg);
+      border: 2px solid var(--tile-border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.6rem, 7vw, 2.4rem);
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+      aspect-ratio: 1;
+    }
+
+    .tile.filled   { border-color: #64748b; }
+    .tile.correct  { background: var(--correct); border-color: var(--correct); color: #000; animation: pop 0.35s; }
+    .tile.present  { background: var(--present);  border-color: var(--present);  color: #000; animation: pop 0.35s; }
+    .tile.absent   { background: var(--absent);   border-color: var(--absent);   color: #fff; }
+
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+    .message {
+      min-height: 2.4rem;
+      font-size: clamp(1.1rem, 4vw, 1.35rem);
+      font-weight: 500;
+      margin: 8px 0;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.4s ease;
+    }
+
+    .message.show { opacity: 1; transform: translateY(0); }
+
+    .keyboard {
+      width: 100%;
+      max-width: 500px;
+      flex-shrink: 0;
+      padding: 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 22vh;
+      overflow: hidden;
+    }
+
+    .row { display: flex; justify-content: center; gap: 4px; }
+
+    .key {
+      background: var(--keyboard-bg);
+      border: none;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+      font-weight: bold;
+      padding: clamp(10px, 2.5vh, 14px) 4px;
+      min-width: clamp(28px, 8vw, 40px);
+      cursor: pointer;
+      transition: all 0.13s;
+      touch-action: manipulation;
+    }
+
+    .key:hover    { background: var(--keyboard-hover); }
+    .key:active   { transform: scale(0.94); }
+    .key.wide     { min-width: clamp(55px, 13vw, 72px); }
+    .key.correct  { background: var(--correct); color: #000; }
+    .key.present  { background: var(--present); color: #000; }
+    .key.absent   { background: var(--absent); color: #999; }
+
+    @media (max-height: 680px) {
+      .board { max-height: 48vh; }
+      .keyboard { max-height: 20vh; }
+    }
